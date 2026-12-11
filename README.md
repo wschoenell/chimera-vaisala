@@ -29,6 +29,19 @@ instruments:
       id_station: 0
 ```
 
+## Messages
+
+The driver reads the ASCII automatic messages R1 (wind), R2 (temperature,
+humidity, pressure) and R3 (precipitation). It does not read the composite R0
+message. It also polls R3 every 10 seconds, because in the precipitation on/off
+autosend mode (`M=R`) the transmitter sends nothing while it is dry.
+
+- A value that has not arrived yet, or that the transmitter flags as invalid
+  (`#` unit), reads as NaN.
+- `rain_rate()` is the rain intensity `Ri` in mm/h. `is_raining()` is true when
+  `Ri` or the hail intensity `Hi` is above zero. It raises if no R3 reading has
+  arrived in the last 60 s, so that missing data is never read as dry.
+
 ## Tested Hardware
 
 - Vaisala weather transmitter WXT520
